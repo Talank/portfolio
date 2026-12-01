@@ -159,9 +159,10 @@ def gen_publications(pubs, me):
                     bits.append(r"\textit{to appear}")
                 venue = ", ".join(bits)
             extras = []
-            if p["acceptance_rate"]:
-                extras.append(call("pubrate", tex(p["acceptance_rate"])))
-            extras += [call("publink", url_arg(u), l) for l, u in pub_links(p)]
+            # if p["acceptance_rate"]:
+            #     extras.append(call("pubrate", tex(p["acceptance_rate"])))
+            if p["pdf"]:
+                extras.append(call("publink", url_arg(p["pdf"]), "PDF"))
             out.append(call(
                 "cvpub", label, tex(p["venue_short"]),
                 authors_tex(split(p["authors"]), me), tex(p["title"]), venue,
@@ -178,8 +179,7 @@ def gen_education(rows):
         notes = []
         if r["gpa"]:
             notes.append("GPA: " + tex(r["gpa"]))
-        if r["details"]:
-            notes.append(tex(r["details"]))
+        notes.extend(tex(detail) for detail in split(r["details"], "|"))
         out.append(call("cventry", tex(r["degree"]), *period_tex(r["start"], r["end"]),
                         tex(r["institution"]), tex(r["location"]), " \\textbullet{} ".join(notes)))
     return "\n".join(out)
